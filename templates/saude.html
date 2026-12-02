@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FilaAED — Conexão</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header>
+    <p class="curso">PUC Goiás · Arquitetura de Computadores II · Grupo 3</p>
+    <h1>Conexão</h1>
+    <p class="subtitulo">O container web consultou o outro container.</p>
+  </header>
+  <main>
+    <article class="cartao">
+      <p class="texto">banco: {{ banco }}</p>
+      <p class="texto">host: {{ banco_host }}</p>
+      <p class="texto">serviço: {{ servico }}</p>
+      <p class="texto">status: {{ status }}</p>
+    </article>
+  </main>
+  <p class="ambiente">
+    Ambiente: <strong>{{ provedor }}</strong> · {{ maquina }} · {{ regiao }}
+  </p>
+  <footer>
+    <a href="{{ url_for('index') }}">Voltar para a fila</a>
+  </footer>
+</body>
+</html>

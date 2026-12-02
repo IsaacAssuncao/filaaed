@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Mapa de Arquitetura — FilaAED</title>
+  <style>
+    @page { size: A4; margin: 11mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", sans-serif;
+      color: #1c2430;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    h1 { font-size: 20px; margin: 0; color: #0f2744; }
+    h2 { font-size: 13px; margin: 10px 0 4px; color: #0f2744; }
+    .topo { display: flex; justify-content: space-between; gap: 12px; border-bottom: 3px solid #c8962e; padding-bottom: 6px; }
+    .curso { margin: 2px 0 0; color: #4d5968; font-size: 10px; }
+    .fluxo { display: flex; align-items: stretch; gap: 6px; margin-top: 8px; }
+    .caixa { flex: 1; border: 1.5px solid #0f2744; border-radius: 8px; padding: 6px 8px; background: #f7f9fc; }
+    .caixa strong { display: block; color: #0f2744; font-size: 12px; }
+    .seta { align-self: center; color: #1d4e89; font-weight: 700; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+    th, td { border: 1px solid #d5dbe3; padding: 4px 6px; vertical-align: top; text-align: left; }
+    th { background: #0f2744; color: white; font-weight: 650; }
+    .nota { margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Mapa de Arquitetura — FilaAED</h1>
+      <p class="curso">PUC Goiás · CMP1059 · N2 2026/2 · Grupo 3 · Antonio, Isaac, Igor e Leonardo</p>
+    </div>
+    <p class="curso">1 página · EXTRA-EXTRA (4 integrantes)</p>
+  </header>
+
+  <h2>Como as partes se falam</h2>
+  <div class="fluxo">
+    <div class="caixa">
+      <strong>Navegador do aluno</strong>
+      Qualquer rede, inclusive o 4G. Abre só a porta 8080.
+    </div>
+    <div class="seta">→</div>
+    <div class="caixa">
+      <strong>Google Cloud · e2-micro</strong>
+      us-central1-a · x86 · 1 GB · vCPU compartilhada.<br>
+      Container <b>web</b>: Python, Flask e Gunicorn. É o único serviço público.
+    </div>
+    <div class="seta">→</div>
+    <div class="caixa">
+      <strong>Container db</strong>
+      Postgres 16. Host interno <b>db</b>, porta 5432.<br>
+      A porta não sai da máquina. Volume <b>pgdata</b> guarda a fila.
+    </div>
+  </div>
+
+  <h2>Por que cada escolha</h2>
+  <table>
+    <tr><th>Escolha</th><th>O que foi</th><th>Por quê</th></tr>
+    <tr>
+      <td>Problema</td>
+      <td>Fila única de dúvidas da turma</td>
+      <td>No dia da aula as dúvidas se espalham em vários grupos de mensagem. A mesma pergunta aparece três vezes.</td>
+    </tr>
+    <tr>
+      <td>Linguagem</td>
+      <td>Python 3.12, Flask e Gunicorn, 1 worker</td>
+      <td>A página espera a rede e o banco. Não é carga de CPU (caps. 14 e 16). Um worker cabe na memória de 1 GB junto com o Postgres.</td>
+    </tr>
+    <tr>
+      <td>Dois containers</td>
+      <td>web e db no docker-compose.yml</td>
+      <td>Grupo de 4: o EXTRA-EXTRA é obrigatório e não vale ponto. Separar permite reiniciar a página sem apagar a fila. Só a porta 8080 é pública.</td>
+    </tr>
+    <tr>
+      <td>Provedor e máquina</td>
+      <td>Google Cloud, e2-micro, us-central1</td>
+      <td>O free tier cobre uma e2-micro nessas regiões dos EUA, com disco standard de até 30 GB-mês. São Paulo não entra nessa cota. A máquina é x86.</td>
+    </tr>
+    <tr>
+      <td>Por que não ARM</td>
+      <td>e2-micro em vez de Graviton</td>
+      <td>A máquina gratuita é x86. Se fosse pago o mês inteiro na AWS (Linux, us-east-1, 730 h, tabela de nov/2026), a t4g.micro ARM sairia US$ 6,13 e a t3.micro x86 US$ 7,59, sem disco. ARM seria a escolha paga (cap. 13). Aqui, US$ 0 de processamento pesou mais.</td>
+    </tr>
+    <tr>
+      <td>Docker, não instalar na VM</td>
+      <td>Dockerfile + Compose</td>
+      <td>A e2-micro é a máquina virtual. O Docker coloca a mesma imagem no notebook e nessa VM. Um colega reproduz com os comandos do README.</td>
+    </tr>
+    <tr>
+      <td>Custo de um mês</td>
+      <td>Processamento US$ 0. IP à parte</td>
+      <td>O IPv4 público em uso custa US$ 0,005/hora. A cota grátis cobre 1 hora/mês. O mês inteiro ligado fica em cerca de US$ 3,65, só pelo IP. No dia da apresentação são centavos. IP estático não é reservado. Depois da demo a VM é desligada e o IP efêmero deixa de ser cobrado. O tráfego de saída tem 1 GB/mês grátis na América do Norte.</td>
+    </tr>
+    <tr>
+      <td>100 alunos juntos</td>
+      <td>Não trocar por uma CPU grande</td>
+      <td>Subir o número de workers e observar as conexões do Postgres (caps. 17 e 18). O banco já está em outro container e pode ir para outra máquina se virar o limite. A página continua a mesma.</td>
+    </tr>
+  </table>
+  <p class="nota">A rota /saude mostra <b>banco: ok</b> e <b>host: db</b>. Esse host é o outro container, na rede interna do Compose, não um endereço da internet.</p>
+</body>
+</html>

@@ -1,0 +1,50 @@
+name: filaaed
+
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORTA_HOST:-8080}:8080"
+    environment:
+      PORT: "8080"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: filaaed
+      DB_USER: filaaed
+      DB_PASSWORD: filaaed
+      PROVEDOR: ${PROVEDOR:-Computador local}
+      MAQUINA: ${MAQUINA:-Docker Desktop}
+      REGIAO: ${REGIAO:-local}
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/saude', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: filaaed
+      POSTGRES_USER: filaaed
+      POSTGRES_PASSWORD: filaaed
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=20"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U filaaed -d filaaed"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    mem_limit: 384m
+
+volumes:
+  pgdata:

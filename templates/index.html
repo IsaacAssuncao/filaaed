@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FilaAED — Dúvidas da turma</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header>
+    <p class="curso">PUC Goiás · Arquitetura de Computadores II · Grupo 3</p>
+    <h1>FilaAED</h1>
+    <p class="subtitulo">As dúvidas da turma, numa fila só.</p>
+  </header>
+
+  <p class="ambiente">
+    Ambiente: <strong>{{ provedor }}</strong> · {{ maquina }} · {{ regiao }}
+    · banco no host <strong>{{ banco_host }}</strong>
+  </p>
+
+  <main>
+    {% if aviso %}
+    <p class="aviso">{{ aviso }}</p>
+    {% endif %}
+    {% if erro %}
+    <p class="erro">{{ erro }}</p>
+    {% endif %}
+
+    <section class="cartao">
+      <h2>Registrar uma dúvida</h2>
+      <form method="post" action="{{ url_for('criar') }}">
+        <div class="grade">
+          <label>Seu nome
+            <input name="autor" maxlength="80" required placeholder="Leonardo">
+          </label>
+          <label>Tema
+            <input name="tema" maxlength="120" required placeholder="CPU ou I/O">
+          </label>
+        </div>
+        <div class="linha-duvida">
+          <label>Dúvida
+            <textarea name="texto" maxlength="1000" required rows="2" placeholder="A FilaAED é limitada por CPU ou por entrada e saída?"></textarea>
+          </label>
+          <button type="submit">Entrar na fila</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>{{ resumo }}</h2>
+      {% for item in itens %}
+      <article class="cartao {% if item.respondida %}feita{% endif %}">
+        <p class="meta">
+          <span class="selo {% if item.respondida %}selo-ok{% else %}selo-aberta{% endif %}">
+            {{ "Respondida" if item.respondida else "Aberta" }}
+          </span>
+          {{ item.autor }} · {{ item.tema }} · {{ item.quando }}
+        </p>
+        <p class="texto">{{ item.texto }}</p>
+        {% if not item.respondida %}
+        <form method="post" action="{{ url_for('responder', duvida_id=item.id) }}">
+          <button type="submit" class="secundario">Marcar como respondida</button>
+        </form>
+        {% endif %}
+      </article>
+      {% else %}
+      <p class="vazio">Nenhuma dúvida na fila.</p>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer>
+    <a href="{{ url_for('saude') }}">Ver a conexão com o banco (/saude)</a>
+  </footer>
+</body>
+</html>

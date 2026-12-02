@@ -1,0 +1,156 @@
+:root {
+  --azul: #0f2744;
+  --azul-2: #1d4e89;
+  --fundo: #f3f5f8;
+  --card: #ffffff;
+  --linha: #d5dbe3;
+  --texto: #1c2430;
+  --ok: #1b7f4e;
+  --aberta: #8a5a00;
+  --erro: #8c1d1d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  font-size: 18px;
+}
+
+header {
+  background: var(--azul);
+  color: #fff;
+  padding: 22px 8vw 18px;
+}
+
+.curso {
+  margin: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+h1 {
+  margin: 6px 0 0;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.subtitulo { margin: 8px 0 0; font-size: 18px; }
+
+.ambiente {
+  margin: 0;
+  padding: 12px 8vw;
+  background: #e7eef7;
+  border-bottom: 3px solid #c8962e;
+  font-size: 16px;
+}
+
+main { padding: 22px 8vw 40px; max-width: 1200px; }
+
+h2 { font-size: 22px; margin: 0 0 12px; }
+
+.cartao {
+  background: var(--card);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.feita { opacity: 0.72; }
+
+.grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.linha-duvida {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+input, textarea {
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid #b7c0cc;
+  border-radius: 8px;
+  width: 100%;
+}
+
+textarea { resize: vertical; min-height: 68px; }
+
+button {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--azul-2);
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+button.secundario {
+  background: #fff;
+  color: var(--azul);
+  border: 2px solid var(--azul);
+}
+
+.aviso, .erro {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-weight: 650;
+}
+
+.aviso { background: #e5f6ec; color: var(--ok); }
+.erro { background: #fde8e8; color: var(--erro); }
+
+.meta { margin: 0 0 8px; color: #4d5968; font-size: 15px; }
+
+.texto { margin: 0 0 12px; font-size: 20px; }
+
+.selo {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 750;
+  margin-right: 6px;
+}
+
+.selo-aberta { background: #fff3d6; color: var(--aberta); }
+.selo-ok { background: #e5f6ec; color: var(--ok); }
+
+.vazio { color: #4d5968; }
+
+footer {
+  padding: 0 8vw 28px;
+}
+
+footer a { color: var(--azul-2); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .grade, .linha-duvida { grid-template-columns: 1fr; }
+  h1 { font-size: 34px; }
+  body { font-size: 17px; }
+}

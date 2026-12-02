@@ -1,0 +1,9 @@
+*.exe
+*.class
+*.o
+*.obj
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+*.mp4

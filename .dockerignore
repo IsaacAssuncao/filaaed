@@ -1,0 +1,12 @@
+.git
+**/__pycache__
+**/*.pyc
+docs
+apresentacao
+scripts
+deploy
+README.md
+ROTEIRO-APRESENTACAO.md
+mapa-arquitetura.html
+.env
+*.pptx
