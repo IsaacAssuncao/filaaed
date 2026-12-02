@@ -8,7 +8,7 @@ Grupo 3: Antonio, Isaac, Igor e Leonardo. Trabalho de Arquitetura de Computadore
 
 - Docker Desktop instalado e em execução, no modo Linux.
 - Navegador.
-- Para a medição do SURPREENDA: Python 3 no computador. O script usa só a biblioteca padrão.
+- Para a medição de tempo de resposta: Python 3 no computador. O script usa só a biblioteca padrão.
 - Para a nuvem: conta Google com faturamento ativo (o teste grátis serve) e um repositório Git público.
 
 Nada disso pede compra de máquina. O custo que existe está na seção [Custo](#custo).
@@ -144,7 +144,7 @@ Abra `http://IP:8080`. A faixa tem que mostrar:
 Google Cloud · e2-micro · us-central1-a · banco no host db
 ```
 
-Abra o mesmo endereço no celular, nos dados móveis, sem o Wi-Fi de casa. Esse é o teste do enunciado.
+Abra o mesmo endereço no celular, nos dados móveis, sem o Wi-Fi de casa. Assim se confere o acesso de fora da rede local.
 
 Coloque a URL no slide 3, editando o texto direto no PowerPoint.
 
@@ -169,7 +169,7 @@ Confira também se o endereço usa a porta 8080 e se a faixa não ficou em `Comp
 
 ## Custo
 
-Preços de tabela conferidos para esta entrega. Não incluem imposto.
+Preços de tabela desta estimativa. Não incluem imposto.
 
 | Item | Valor |
 | --- | --- |
@@ -220,9 +220,9 @@ O arquivo descreve só o container web.
 
 A imagem construída aqui ficou com **198 MB**. A do Postgres é a oficial `postgres:16-alpine`, **420 MB**. O teto de memória no Compose é 256 MB para o web e 384 MB para o banco, porque a VM gratuita tem 1 GB.
 
-## SURPREENDA
+## Medição de tempo de resposta
 
-Medição que o enunciado não pediu. Rode com a aplicação no ar:
+O script mede o tempo da rota de saúde. Rode com a aplicação no ar:
 
 ```powershell
 python scripts/carga.py http://127.0.0.1:8088
@@ -256,18 +256,8 @@ Não rode esse teste no meio da apresentação. O slide 7 já tem os números. S
 | `Dockerfile` | A imagem do container web. |
 | `docker-compose.yml` | Os dois serviços. |
 | `deploy/` | Criar, ligar, subir e desligar a VM. |
-| `scripts/carga.py` | A medição do SURPREENDA. |
+| `scripts/carga.py` | A medição de tempo de resposta. |
 | `mapa-arquitetura.pdf` | O mapa de uma página. |
 | `apresentacao/FilaAED.pptx` | Os slides. |
 
-A senha do banco no Compose é `filaaed`. É senha de demonstração da disciplina. A porta 5432 não é publicada.
-
-## Checklist do enunciado
-
-- Aplicação funcional, com problema definido pelo grupo.
-- `Dockerfile` no repositório, e o grupo explica cada linha.
-- `docker-compose.yml` com web e Postgres. Grupo de 4: este é o EXTRA-EXTRA. Não vale ponto e não é o SURPREENDA.
-- README com pré-requisitos, comandos e prints.
-- Mapa de uma página com provedor, máquina, linguagem e o tamanho de cada container.
-- SURPREENDA fora do que foi pedido, com a ligação explicada no slide 7.
-- Link público: só existe depois da seção [Publicar na Google Cloud](#publicar-na-google-cloud). Sem esse link no dia, a nota de execução na nuvem não fecha.
+A senha do banco no Compose é `filaaed`. É senha de demonstração. A porta 5432 não é publicada.
