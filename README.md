@@ -1,11 +1,8 @@
 # FilaAED
 
-Fila de dúvidas da turma de Arquitetura de Computadores II.
+Fila de dúvidas da turma. O aluno registra a dúvida uma vez. A turma vê a mesma fila. O que já foi respondido continua no histórico. A aplicação web e o Postgres sobem juntos com Docker Compose.
 
-Grupo 3: Antonio, Isaac, Igor e Leonardo.
-PUC Goiás · CMP1059 · N2 2026/2.
-
-O aluno registra a dúvida uma vez. A turma vê a mesma fila. O que já foi respondido continua no histórico. A página roda em um container. O Postgres roda em outro. Os dois sobem juntos com Docker Compose.
+Grupo 3: Antonio, Isaac, Igor e Leonardo. Trabalho de Arquitetura de Computadores II, PUC Goiás.
 
 ## Pré-requisitos
 
